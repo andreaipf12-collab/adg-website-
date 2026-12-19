@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AgroDignity is a farmer-centric data commons standard: cooperatives set the rules for their farm data, and every lot leaves with one checked evidence file.">
-<meta property="og:title" content="AgroDignity — The real agtech revolution isn't the tech. It's who owns the data.">
-<meta property="og:description" content="A cooperative in Honduras elected its own data governance committee, unprompted. This is the infrastructure that carries their decisions into compliance.">
+<meta name="description" content="We turn farm records into evidence that buyers anywhere can trust, and farmers decide how their data is used. Starting with coffee in Honduras, built for any crop.">
+<meta property="og:title" content="AgroDignity · Every farm grows two harvests: the crop, and the data.">
+<meta property="og:description" content="We turn farm records into evidence that buyers anywhere can trust, and farmers decide how their data is used. Starting with coffee in Honduras, built for any crop.">
 <meta property="og:image" content="hero-farm.jpeg">
-<title>AgroDignity — Farmer-governed data, market-ready lots</title>
+<title>AgroDignity · Farm data, governed by farmers</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -93,6 +93,7 @@ nav.scrolled .adg-mark { color: var(--navy); }
 nav.scrolled .adg-sub { color: var(--soft); }
 .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
 .nav-links a {
+  white-space: nowrap;
   font-size: 13px; font-weight: 500;
   color: rgba(255,255,255,0.72);
   letter-spacing: 0.02em;
@@ -411,6 +412,10 @@ nav.scrolled .nav-links a:hover { color: var(--navy); }
 
 /* ─── TEAM ─── */
 .team-section { padding: 100px var(--gut); background: var(--cream2); }
+.photo-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.photo-band img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+@media (max-width: 600px) { .photo-band { grid-template-columns: 1fr; } }
+.team-gallery-slide img.focus-top { object-position: center 68%; }
 .team-gallery {
   position: relative;
   max-width: var(--max); margin: 0 auto 48px;
@@ -611,10 +616,12 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
   .team-grid { grid-template-columns: 1fr; }
   .team-gallery { aspect-ratio: 4/3; }
 }
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .nav-links { display: none; }
   nav > .lang-switcher { display: none; }
   .menu-toggle { display: flex; }
+}
+@media (max-width: 1100px) {
   .mobile-menu .lang-switcher { display: flex; margin-top: 24px; gap: 6px; }
   .mobile-menu .lang-btn {
     font-size: 13px; padding: 8px 14px;
@@ -640,11 +647,9 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
     <span class="adg-sub">AgroDignity Global</span>
   </div>
   <ul class="nav-links">
-    <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+    <li><a href="#build" data-i18n="nav.build">What we do</a></li>
     <li><a href="#buyers" data-i18n="nav.buyers">For buyers</a></li>
-    <li><a href="#producers" data-i18n="nav.producers">For producers</a></li>
-    <li><a href="#services" data-i18n="nav.services">Services</a></li>
-    <li><a href="#documents" data-i18n="nav.docs">Documents</a></li>
+    <li><a href="#producers" data-i18n="nav.producers">For farmers</a></li>
     <li><a href="#team" data-i18n="nav.team">Team</a></li>
     <li><a href="#contact" class="nav-cta" data-i18n="nav.cta">Get in touch</a></li>
   </ul>
@@ -661,11 +666,9 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
 
 <div class="mobile-menu" id="mobileMenu">
   <ul>
-    <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+    <li><a href="#build" data-i18n="nav.build">What we do</a></li>
     <li><a href="#buyers" data-i18n="nav.buyers">For buyers</a></li>
-    <li><a href="#producers" data-i18n="nav.producers">For producers</a></li>
-    <li><a href="#services" data-i18n="nav.services">Services</a></li>
-    <li><a href="#documents" data-i18n="nav.docs">Documents</a></li>
+    <li><a href="#producers" data-i18n="nav.producers">For farmers</a></li>
     <li><a href="#team" data-i18n="nav.team">Team</a></li>
   </ul>
   <a href="#contact" class="mobile-cta" data-i18n="nav.cta">Get in touch</a>
@@ -684,13 +687,13 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
     <div class="hero-text">
       <div class="hero-eyebrow">
         <div class="hero-eyebrow-line"></div>
-        <span data-i18n="hero.eyebrow">Farmer-governed data</span>
+        <span data-i18n="hero.eyebrow">Farm data, governed by farmers</span>
       </div>
-      <h1 class="hero-title" data-i18n-html="hero.title">The real agtech revolution<br>isn't the tech.<strong>It's who owns <em>the data.</em></strong></h1>
-      <p class="hero-body" data-i18n="hero.body">Farmers' organisations set the rules for their own farm data. Every lot leaves with one checked evidence file, so buyers can trust what they buy. Our objective: real benefits back to the producers.</p>
+      <h1 class="hero-title" data-i18n-html="hero.title">Every farm grows two harvests.<strong>The crop, and <em>the data.</em></strong></h1>
+      <p class="hero-body" data-i18n="hero.body">We turn farm records into evidence that buyers anywhere can trust, and farmers decide how their data is used. Starting with coffee in Honduras, built for any crop.</p>
       <div class="hero-actions">
-        <a href="#buyers" class="btn btn-green" data-i18n="hero.btn1">For EU importers ↗</a>
-        <a href="#producers" class="btn btn-ghost" data-i18n="hero.btn2">For producers ↗</a>
+        <a href="#buyers" class="btn btn-green" data-i18n="hero.btn1">For buyers ↗</a>
+        <a href="#producers" class="btn btn-ghost" data-i18n="hero.btn2">For farmers ↗</a>
       </div>
     </div>
   </div>
@@ -699,167 +702,70 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
 <!-- ══ TICKER ══ -->
 <div class="ticker">
   <div class="ticker-track">
-    <span class="ticker-item">Honduran cooperative · <span class="accent">Governance Committee elected</span></span>
-    <span class="ticker-item">EUDR applies · <span class="accent">30 December 2026</span></span>
-    <span class="ticker-item">Satellite-checked · <span class="accent">Tamper-evident records</span></span>
-    <span class="ticker-item">One evidence file · <span class="accent">per lot</span></span>
-    <span class="ticker-item"><span class="accent">Data with Dignity</span> · Revenue returns to origin</span>
-    <span class="ticker-item">Feeds your DDS tool · <span class="accent">EU system format</span></span>
+    <span class="ticker-item" data-i18n-html="tick.0">Farmers set · <span class="accent">the rules</span></span>
+    <span class="ticker-item" data-i18n-html="tick.1">One evidence file · <span class="accent">per lot</span></span>
+    <span class="ticker-item" data-i18n-html="tick.2">Satellite-checked · <span class="accent">farms</span></span>
+    <span class="ticker-item" data-i18n-html="tick.3">EU deforestation rules · <span class="accent">30 December 2026</span></span>
+    <span class="ticker-item" data-i18n-html="tick.4">Coffee first · <span class="accent">more crops next</span></span>
     <!-- repeat for seamless loop -->
-    <span class="ticker-item">Honduran cooperative · <span class="accent">Governance Committee elected</span></span>
-    <span class="ticker-item">EUDR applies · <span class="accent">30 December 2026</span></span>
-    <span class="ticker-item">Satellite-checked · <span class="accent">Tamper-evident records</span></span>
-    <span class="ticker-item">One evidence file · <span class="accent">per lot</span></span>
-    <span class="ticker-item"><span class="accent">Data with Dignity</span> · Revenue returns to origin</span>
-    <span class="ticker-item">Feeds your DDS tool · <span class="accent">EU system format</span></span>
+    <span class="ticker-item" data-i18n-html="tick.0">Farmers set · <span class="accent">the rules</span></span>
+    <span class="ticker-item" data-i18n-html="tick.1">One evidence file · <span class="accent">per lot</span></span>
+    <span class="ticker-item" data-i18n-html="tick.2">Satellite-checked · <span class="accent">farms</span></span>
+    <span class="ticker-item" data-i18n-html="tick.3">EU deforestation rules · <span class="accent">30 December 2026</span></span>
+    <span class="ticker-item" data-i18n-html="tick.4">Coffee first · <span class="accent">more crops next</span></span>
   </div>
 </div>
 
-<!-- ══ HOW IT WORKS ══ -->
-<section class="how-section" id="how">
+<!-- ══ BUILD ══ -->
+<section class="how-section workshop-section" id="build">
   <div class="container">
-    <div class="section-eyebrow reveal" data-i18n="how.eyebrow">How it works</div>
-    <h2 class="section-title reveal" data-i18n-html="how.title">Four steps.<br><em>Governance first.</em></h2>
-    <p class="section-body reveal" data-i18n="how.body">Before any data moves, producers vote on the rules. Then GPS capture, satellite checks, and one evidence file per lot that covers what the destination market asks for.</p>
+    <div class="section-eyebrow reveal" data-i18n="build.eyebrow">What we do</div>
+    <h2 class="section-title reveal" data-i18n-html="build.title">From the farm<br><em>to the buyer.</em></h2>
+    <p class="section-body reveal" data-i18n="build.body">Four tools, one record. It connects to the systems you already use.</p>
   </div>
   <div class="how-grid container">
     <div class="how-card governance reveal">
       <div class="how-num">1</div>
-      <div class="how-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-        </svg>
-      </div>
-      <h3 class="how-title" data-i18n="how.0.title">Producers govern first</h3>
-      <p class="how-body" data-i18n="how.0.body">A cooperative-wide workshop on data rights — consent, revocability, who benefits. Producers vote on a Data Governance Regulation and elect their own oversight committee before a single record is sold.</p>
+      <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/><path d="M9 7h6M9 11h4"/></svg></div>
+      <h3 class="how-title" data-i18n="build.0.title">For farmers</h3>
+      <p class="how-body" data-i18n="build.0.body">An app to keep farm records on the phone, even offline.</p>
     </div>
     <div class="how-card reveal d1">
       <div class="how-num">2</div>
-      <div class="how-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/>
-          <path d="M9 7h6M9 11h4"/>
-        </svg>
-      </div>
-      <h3 class="how-title" data-i18n="how.1.title">Capture in the field</h3>
-      <p class="how-body" data-i18n="how.1.body">One visit. A field technician records GPS boundaries, practices, and consent using an offline app — no paperwork, no repeat visits.</p>
+      <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3 class="how-title" data-i18n="build.1.title">For cooperatives</h3>
+      <p class="how-body" data-i18n="build.1.body">One place for members, farm visits and data checks.</p>
     </div>
     <div class="how-card reveal d2">
       <div class="how-num">3</div>
-      <div class="how-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-opacity="0.4"/>
-          <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
-          <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
-        </svg>
-      </div>
-      <h3 class="how-title" data-i18n="how.2.title">Check by satellite</h3>
-      <p class="how-body" data-i18n="how.2.body">Every farm is checked against public satellite deforestation data, after the 31 December 2020 cut-off. PASS, REVIEW or FAIL — decided by a named person, in tamper-evident records.</p>
+      <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+      <h3 class="how-title" data-i18n="build.2.title">For buyers</h3>
+      <p class="how-body" data-i18n="build.2.body">One checked evidence file per lot, in the format each market asks for.</p>
     </div>
     <div class="how-card reveal d3">
       <div class="how-num">4</div>
-      <div class="how-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/>
-          <line x1="9" y1="17" x2="13" y2="17"/>
-        </svg>
-      </div>
-      <h3 class="how-title" data-i18n="how.3.title">Deliver the evidence file</h3>
-      <p class="how-body" data-i18n="how.3.body">DDS-ready data in the EU system's format, for the importer's own tool, plus the legality, residue and consent evidence behind it. The importer reviews, signs and submits.</p>
-      <div class="how-tags">
-        <span class="tag">DDS-ready</span>
-        <span class="tag">EU system format</span>
-        <span class="tag">One file per lot</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SERVICES ══ -->
-<section class="how-section workshop-section" id="services">
-  <div class="container">
-    <div class="section-eyebrow reveal" data-i18n="svc.eyebrow">Services</div>
-    <h2 class="section-title reveal" data-i18n-html="svc.title">Capacity first.<br><em>Market-ready next.</em></h2>
-    <p class="section-body reveal" data-i18n="svc.body">Data only has value when the people who produce it understand it and govern it. We train cooperatives and their technicians, advise on market readiness, and set up the governance that makes the evidence trustworthy.</p>
-  </div>
-  <div class="how-grid container">
-    <div class="how-card governance reveal">
-      <div class="how-num">1</div>
-      <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-      <h3 class="how-title" data-i18n="svc.1.title">Capacity and capability building</h3>
-      <p class="how-body" data-i18n="svc.1.body">Workshops on data rights and governance for cooperatives, train-the-trainer for their committees, and training for field technicians. In our first workshop, the share of producers who saw that their farm produces information rose from 28% to 51%.</p>
-    </div>
-    <div class="how-card reveal d1">
-      <div class="how-num">2</div>
-      <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-      <h3 class="how-title" data-i18n="svc.2.title">Market-readiness advisory</h3>
-      <p class="how-body" data-i18n="svc.2.body">For cooperatives and exporters: a gap assessment of your lots against what the destination market asks for, from EU deforestation rules to residues, labour and claims, and a plan to close the gaps. Advisory, not legal advice.</p>
-    </div>
-    <div class="how-card reveal d2">
-      <div class="how-num">3</div>
       <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <h3 class="how-title" data-i18n="svc.3.title">Governance set-up</h3>
-      <p class="how-body" data-i18n="svc.3.body">We help a cooperative's Assembly adapt and adopt the model data governance regulation, elect its committee, and run its first consent cycle.</p>
+      <h3 class="how-title" data-i18n="build.3.title">Farmers set the rules</h3>
+      <p class="how-body" data-i18n="build.3.body">They vote on who can use their data, and for what.</p>
     </div>
-    <div class="how-card reveal d3">
-      <div class="how-num">4</div>
-      <div class="how-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-      <h3 class="how-title" data-i18n="svc.4.title">Programmes for funders</h3>
-      <p class="how-body" data-i18n="svc.4.body">Fund a cooperative's onboarding (training, mapping and governance) with results you can measure: producers trained, farms checked, value returned to the origin.</p>
-    </div>
-  </div>
-  <div class="container" style="margin-top:32px">
-    <a href="mailto:info@agrodignity.com?subject=Programme%20inquiry" class="btn btn-green reveal" data-i18n="svc.cta">Ask about a programme ↗</a>
   </div>
 </section>
 
-<!-- ══ DOCUMENTS ══ -->
-<section class="how-section" id="documents">
-  <div class="container">
-    <div class="section-eyebrow reveal" data-i18n="docs.eyebrow">Documents</div>
-    <h2 class="section-title reveal" data-i18n-html="docs.title">Read the rules.<br><em>Adopt them.</em></h2>
-    <p class="section-body reveal" data-i18n="docs.body">Our standard is open: these are the documents a cooperative or a buyer needs to understand and adopt it.</p>
-    <div class="producers-points" style="margin-top:40px">
-      <div class="producer-point reveal">
-        <div class="pp-num">01</div>
-        <div>
-          <div class="pp-title" data-i18n="docs.1.title">Model data governance regulation</div>
-          <div class="pp-body" data-i18n="docs.1.body">The regulation a cooperative's Assembly can adapt and adopt: use classes, data levels, consent and the origin share.</div>
-          <!-- When the PDF is ready: put it in docs/ and change this href to docs/<file>.pdf -->
-          <a href="mailto:info@agrodignity.com?subject=Document%20request%3A%20Model%20data%20governance%20regulation" class="btn btn-outline-navy" style="margin-top:14px" data-i18n="docs.cta">Request a copy ↗</a>
-        </div>
-      </div>
-      <div class="producer-point reveal d1">
-        <div class="pp-num">02</div>
-        <div>
-          <div class="pp-title" data-i18n="docs.2.title">How the evidence file works</div>
-          <div class="pp-body" data-i18n="docs.2.body">What each lot's evidence file contains, how it is checked, and what the importer still decides.</div>
-          <!-- When the PDF is ready: put it in docs/ and change this href to docs/<file>.pdf -->
-          <a href="mailto:info@agrodignity.com?subject=Document%20request%3A%20How%20the%20evidence%20file%20works" class="btn btn-outline-navy" style="margin-top:14px" data-i18n="docs.cta">Request a copy ↗</a>
-        </div>
-      </div>
-      <div class="producer-point reveal d2">
-        <div class="pp-num">03</div>
-        <div>
-          <div class="pp-title" data-i18n="docs.3.title">Market-readiness checklist</div>
-          <div class="pp-body" data-i18n="docs.3.body">The requirements a lot must meet before it ships to the EU, layer by layer.</div>
-          <!-- When the PDF is ready: put it in docs/ and change this href to docs/<file>.pdf -->
-          <a href="mailto:info@agrodignity.com?subject=Document%20request%3A%20Market-readiness%20checklist" class="btn btn-outline-navy" style="margin-top:14px" data-i18n="docs.cta">Request a copy ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ══ PHOTOS ══ -->
+<div class="photo-band">
+  <img src="coffee-cherries.jpg" alt="Ripe coffee cherries on the branch" loading="lazy">
+  <img src="coffee-farm.jpg" alt="Coffee growing under forest shade" loading="lazy">
+  <img src="coffee-green.jpg" alt="Green coffee beans" loading="lazy">
+</div>
 
 <!-- ══ FOR EU BUYERS ══ -->
 <section class="buyers-section" id="buyers">
   <div class="buyers-inner">
     <div>
-      <div class="section-eyebrow sky reveal" data-i18n="buyers.eyebrow">For European importers</div>
-      <h2 class="section-title on-dark reveal" data-i18n-html="buyers.title">Your DDS tool files the statement.<br><em>We make sure it's true.</em></h2>
-      <p class="section-body on-dark reveal" data-i18n="buyers.body">One checked evidence file per lot, from farms that passed every check before the cooperative blended the lot. Priced per kg, never per seat. You stay the operator; we give you the evidence to stand behind your declaration.</p>
-      <a href="mailto:info@agrodignity.com?subject=EU%20importer%20inquiry" class="btn btn-cream reveal" style="margin-top:8px" data-i18n="buyers.cta">Talk to our team ↗</a>
+      <div class="section-eyebrow sky reveal" data-i18n="buyers.eyebrow">For buyers</div>
+      <h2 class="section-title on-dark reveal" data-i18n-html="buyers.title">Evidence you can<br><em>stand behind.</em></h2>
+      <p class="section-body on-dark reveal" data-i18n="buyers.body">For every lot: farm boundaries, satellite deforestation checks and farmer consent, ready for your own compliance tool. The declaration stays yours.</p>
+      <a href="mailto:info@agrodignity.com?subject=EU%20importer%20inquiry" class="btn btn-cream reveal" style="margin-top:8px" data-i18n="buyers.cta">Talk to us ↗</a>
     </div>
     <div class="product-cards">
       <div class="product-card reveal">
@@ -869,9 +775,9 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
           </svg>
         </div>
         <div>
-          <div class="product-name" data-i18n="product.1.name">EUDR evidence package</div>
-          <div class="product-desc" data-i18n="product.1.desc">Plot boundaries, satellite checks against the 2020 cut-off, legality evidence and a draft risk assessment — DDS-ready data in the EU format.</div>
-          <div class="product-reg">EUDR 2023/1115 · Art. 9 + Art. 10</div>
+          <div class="product-name" data-i18n="product.1.name">Deforestation evidence</div>
+          <div class="product-desc" data-i18n="product.1.desc">Farm maps checked against the 2020 cut-off.</div>
+          <div class="product-reg" data-i18n="product.1.reg">EUDR 2023/1115 · Art. 9 + Art. 10</div>
         </div>
       </div>
       <div class="product-card reveal d1">
@@ -882,9 +788,9 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
           </svg>
         </div>
         <div>
-          <div class="product-name" data-i18n="product.2.name">Residue and quality evidence</div>
-          <div class="product-desc" data-i18n="product.2.desc">Agrochemical records for every farm, so residue risk can be reviewed before the lot ships.</div>
-          <div class="product-reg">Reg. (EC) 396/2005 · residues</div>
+          <div class="product-name" data-i18n="product.2.name">Residue records</div>
+          <div class="product-desc" data-i18n="product.2.desc">Input records for every farm, reviewed before shipping.</div>
+          <div class="product-reg" data-i18n="product.2.reg">Reg. (EC) 396/2005 · residues</div>
         </div>
       </div>
       <div class="product-card reveal d2">
@@ -894,9 +800,9 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
           </svg>
         </div>
         <div>
-          <div class="product-name" data-i18n="product.3.name">Origin claims for roasters</div>
-          <div class="product-desc" data-i18n="product.3.desc">Specific claims backed farm by farm — the kind the EU claims directive (2024/825) allows. No self-made seal.</div>
-          <div class="product-reg">Directive (EU) 2024/825 · claims</div>
+          <div class="product-name" data-i18n="product.3.name">Origin claims</div>
+          <div class="product-desc" data-i18n="product.3.desc">Specific claims backed farm by farm. No self-made seal.</div>
+          <div class="product-reg" data-i18n="product.3.reg">Directive (EU) 2024/825 · claims</div>
         </div>
       </div>
     </div>
@@ -907,31 +813,31 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
 <section class="producers-section" id="producers">
   <div class="producers-body">
     <div>
-      <div class="section-eyebrow reveal" data-i18n="producers.eyebrow">For producers</div>
-      <h2 class="section-title reveal" data-i18n-html="producers.title">Your data.<br><em>Your value.</em></h2>
-      <p class="producers-text reveal" data-i18n="producers.body">Your farm's second harvest is its data — usually captured, sold and never returned. AgroDignity changes that: you see who used your data and what you were paid, and you vote on the rules through your cooperative.</p>
+      <div class="section-eyebrow reveal" data-i18n="producers.eyebrow">For farmers</div>
+      <h2 class="section-title reveal" data-i18n-html="producers.title">Your data.<br><em>Your decision.</em></h2>
+      <p class="producers-text reveal" data-i18n="producers.body">Your farm's data has value. You see who wants to use it and why, and you vote on the rules through your cooperative.</p>
       <a href="mailto:info@agrodignity.com?subject=Producer%20inquiry" class="btn btn-outline-navy reveal" style="margin-top:8px" data-i18n="producers.cta">Talk to us ↗</a>
     </div>
     <div class="producers-points">
       <div class="producer-point reveal">
         <div class="pp-num">01</div>
         <div>
-          <div class="pp-title" data-i18n="pp.1.title">One visit. All data captured.</div>
-          <div class="pp-body" data-i18n="pp.1.body">A single field visit, offline app, no repeat paperwork.</div>
+          <div class="pp-title" data-i18n="pp.1.title">One visit</div>
+          <div class="pp-body" data-i18n="pp.1.body">One field visit, no repeat paperwork.</div>
         </div>
       </div>
       <div class="producer-point reveal d1">
         <div class="pp-num">02</div>
         <div>
-          <div class="pp-title" data-i18n="pp.2.title">You own your data</div>
-          <div class="pp-body" data-i18n="pp.2.body">Producers hold real decision rights through their own elected governance committee — not just a payment someone else set the size of.</div>
+          <div class="pp-title" data-i18n="pp.2.title">You decide</div>
+          <div class="pp-body" data-i18n="pp.2.body">Your cooperative's elected committee oversees every use of the data.</div>
         </div>
       </div>
       <div class="producer-point reveal d2">
         <div class="pp-num">03</div>
         <div>
-          <div class="pp-title" data-i18n="pp.3.title">Benefits back to you</div>
-          <div class="pp-body" data-i18n="pp.3.body">Our objective is that the value of your data comes back to you as real benefits: services, training, access to markets and better terms. Your Assembly decides which ones.</div>
+          <div class="pp-title" data-i18n="pp.3.title">Value back to you</div>
+          <div class="pp-body" data-i18n="pp.3.body">Our goal: the value of your data comes back as services, training and market access.</div>
         </div>
       </div>
     </div>
@@ -945,11 +851,14 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
 <section class="team-section" id="team">
   <div class="container">
     <div class="section-eyebrow reveal" data-i18n="team.eyebrow">The team</div>
-    <h2 class="section-title reveal" data-i18n-html="team.title">Built by people who know<br><em>the field and the regulation.</em></h2>
+    <h2 class="section-title reveal" data-i18n-html="team.title">People who know<br><em>the field and the rules.</em></h2>
     <p class="section-body reveal" data-i18n="team.body">"The value of a farm's data should be decided by the people who grow it."</p>
   </div>
   <div class="team-gallery reveal container">
     <div class="team-gallery-track">
+      <div class="team-gallery-slide">
+        <img class="focus-top" src="team-founders.jpg" alt="AgroDignity co-founders">
+      </div>
       <div class="team-gallery-slide">
         <img src="founders-farm.jpeg" alt="AgroDignity co-founders in a coffee grove, Copán, Honduras">
       </div>
@@ -962,6 +871,7 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
     <div class="team-gallery-dots">
       <button type="button" class="team-gallery-dot active" aria-label="Photo 1"></button>
       <button type="button" class="team-gallery-dot" aria-label="Photo 2"></button>
+      <button type="button" class="team-gallery-dot" aria-label="Photo 3"></button>
     </div>
   </div>
   <div class="team-grid container">
@@ -969,14 +879,14 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
       <div class="team-top">
         <div class="team-initial">M</div>
         <div class="team-name">Maria Alejandra Bendaña</div>
-        <div class="team-role">Co-founder · CEO · Chief Executive Officer</div>
+        <div class="team-role" data-i18n="team.1.role">Co-founder · CEO · Chief Executive Officer</div>
       </div>
     </div>
     <div class="team-card reveal d1">
       <div class="team-top">
         <div class="team-initial">A</div>
         <div class="team-name">Andrea Pavón Flores</div>
-        <div class="team-role">Co-founder · COO · Chief Operating Officer</div>
+        <div class="team-role" data-i18n="team.2.role">Co-founder · COO · Chief Operating Officer</div>
       </div>
     </div>
   </div>
@@ -987,11 +897,11 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
   <div class="contact-photo"></div>
   <div class="contact-inner">
     <div class="contact-eyebrow" data-i18n="contact.eyebrow">Get in touch</div>
-    <h2 class="contact-title" data-i18n-html="contact.title">Let's build<br><em>something dignified.</em></h2>
-    <p class="contact-body" data-i18n="contact.body">Whether you're an importer, a cooperative, a researcher, or just curious about what we're building — we'd love to hear from you.</p>
+    <h2 class="contact-title" data-i18n-html="contact.title">Let's build<br><em>this together.</em></h2>
+    <p class="contact-body" data-i18n="contact.body">Buyers, cooperatives, funders or researchers: write to us.</p>
     <div class="contact-actions">
       <a href="mailto:info@agrodignity.com?subject=General%20inquiry" class="btn btn-green" data-i18n="contact.btn1">Get in touch ↗</a>
-      <a href="#how" class="btn btn-ghost" data-i18n="contact.btn2">Learn more</a>
+      <a href="#build" class="btn btn-ghost" data-i18n="contact.btn2">Learn more</a>
     </div>
     <div class="contact-meta" data-i18n="contact.meta">Trieste, Italy &nbsp;·&nbsp; Roma, Italy &nbsp;·&nbsp; Tegucigalpa, Honduras</div>
   </div>
@@ -999,7 +909,7 @@ nav.scrolled .lang-btn.active { color: var(--navy); background: var(--cream2); }
 
 <!-- ══ FOOTER ══ -->
 <footer>
-  <div class="footer-brand"><strong>AgroDignity</strong> — <span data-i18n="footer.tagline">El valor de los datos, de vuelta a su origen</span></div>
+  <div class="footer-brand"><strong>AgroDignity</strong> · <span data-i18n="footer.tagline">The value of data, back to its origin</span></div>
   <div class="footer-legal" data-i18n="footer.legal">© 2026 AgroDignity Initiative · All rights reserved</div>
 </footer>
 
@@ -1060,6 +970,39 @@ mobileMenu.querySelectorAll('a').forEach(link => {
 /* ── TRANSLATIONS ── */
 const translations = {
   en: {
+    'product.1.reg':'EUDR 2023/1115 · Art. 9 + Art. 10',
+    'product.2.reg':'Reg. (EC) 396/2005 · residues',
+    'product.3.reg':'Directive (EU) 2024/825 · claims',
+    'team.1.role':'Co-founder · CEO · Chief Executive Officer',
+    'team.2.role':'Co-founder · COO · Chief Operating Officer',
+    'tick.0':'Farmers set · <span class="accent">the rules</span>',
+    'tick.1':'One evidence file · <span class="accent">per lot</span>',
+    'tick.2':'Satellite-checked · <span class="accent">farms</span>',
+    'tick.3':'EU deforestation rules · <span class="accent">30 December 2026</span>',
+    'tick.4':'Coffee first · <span class="accent">more crops next</span>',
+    'nav.build':'What we do',
+    'build.eyebrow':'What we do',
+    'build.title':'From the farm<br><em>to the buyer.</em>',
+    'build.body':'Four tools, one record. It connects to the systems you already use.',
+    'build.0.title':'For farmers',
+    'build.0.body':'An app to keep farm records on the phone, even offline.',
+    'build.1.title':'For cooperatives',
+    'build.1.body':'One place for members, farm visits and data checks.',
+    'build.2.title':'For buyers',
+    'build.2.body':'One checked evidence file per lot, in the format each market asks for.',
+    'build.3.title':'Farmers set the rules',
+    'build.3.body':'They vote on who can use their data, and for what.',
+    'bridge.eyebrow':'A bridge, not another platform',
+    'bridge.title':'Keep your systems.<br><em>We connect them.</em>',
+    'bridge.body':'A software house asks you to move your data into its platform. AgroDignity connects the systems that already exist at origin and in Europe, and the farmer\'s consent travels with every record.',
+    'bridge.0.title':'At origin',
+    'bridge.0.body':'National coffee registry, cooperative records, field visits and the farmer\'s own app.',
+    'bridge.1.title':'In the middle',
+    'bridge.1.body':'One record made at the farm, checked in the field, with consent attached and exported in open formats.',
+    'bridge.2.title':'In Europe',
+    'bridge.2.body':'The EU information system, the importer\'s own compliance software, certifiers\' audits and lenders\' risk models.',
+    'bridge.3.title':'No lock-in',
+    'bridge.3.body':'A cooperative can export all its data in machine-readable form and leave at any time. Registered in Italy and working in Honduras, we contract under EU law and keep data under the GDPR.',
     'nav.services':'Services',
     'nav.docs':'Documents',
     'svc.eyebrow':'Services',
@@ -1084,12 +1027,12 @@ const translations = {
     'docs.3.title':'Market-readiness checklist',
     'docs.3.body':'The requirements a lot must meet before it ships to the EU, layer by layer.',
     'docs.cta':'Request a copy ↗',
-    'nav.how':'How it works','nav.buyers':'For buyers','nav.producers':'For producers',
+    'nav.how':'How it works','nav.buyers':'For buyers','nav.producers':'For farmers',
     'nav.team':'Team','nav.cta':'Get in touch',
-    'hero.eyebrow':'Farmer-governed data',
-    'hero.title':'The real agtech revolution<br>isn\'t the tech.<strong>It\'s who owns <em>the data.</em></strong>',
-    'hero.body':'Farmers\' organisations set the rules for their own farm data. Every lot leaves with one checked evidence file, so buyers can trust what they buy. Our objective: real benefits back to the producers.',
-    'hero.btn1':'For EU importers ↗','hero.btn2':'For producers ↗',
+    'hero.eyebrow':'Farm data, governed by farmers',
+    'hero.title':'Every farm grows two harvests.<strong>The crop, and <em>the data.</em></strong>',
+    'hero.body':'We turn farm records into evidence that buyers anywhere can trust, and farmers decide how their data is used. Starting with coffee in Honduras, built for any crop.',
+    'hero.btn1':'For buyers ↗','hero.btn2':'For farmers ↗',
     'how.eyebrow':'How it works',
     'how.title':'Four steps.<br><em>Governance first.</em>',
     'how.body':'Before any data moves, producers vote on the rules. Then GPS capture, satellite checks, and one evidence file per lot that covers what the destination market asks for.',
@@ -1105,38 +1048,71 @@ const translations = {
     'workshop.title':'August 2026.<br><em>Governance, not theory.</em>',
     'workshop.body':'We ran a data governance workshop with a coffee cooperative in Copán, Honduras — producers surveyed before and after, in the room, on paper. Nobody scripted what happened next: by the end of the day, participants had elected their own Digital Governance Committee to oversee how farm data is collected, accessed, and used. It\'s one of several workshops we run with partner cooperatives across the region.',
     'workshop.stat.label':'Producers who recognized their farm produces information, not just coffee — before and after the workshop',
-    'buyers.eyebrow':'For European importers',
-    'buyers.title':'Your DDS tool files the statement.<br><em>We make sure it\'s true.</em>',
-    'buyers.body':'One checked evidence file per lot, from farms that passed every check before the cooperative blended the lot. Priced per kg, never per seat. You stay the operator; we give you the evidence to stand behind your declaration.',
-    'buyers.cta':'Talk to our team ↗',
-    'product.1.name':'EUDR evidence package',
-    'product.1.desc':'Plot boundaries, satellite checks against the 2020 cut-off, legality evidence and a draft risk assessment — DDS-ready data in the EU format.',
-    'product.2.name':'Residue and quality evidence',
-    'product.2.desc':'Agrochemical records for every farm, so residue risk can be reviewed before the lot ships.',
-    'product.3.name':'Origin claims for roasters',
-    'product.3.desc':'Specific claims backed farm by farm — the kind the EU claims directive (2024/825) allows. No self-made seal.',
-    'producers.eyebrow':'For producers',
-    'producers.title':'Your data.<br><em>Your value.</em>',
-    'producers.body':'Your farm\'s second harvest is its data — usually captured, sold and never returned. AgroDignity changes that: you see who used your data and what you were paid, and you vote on the rules through your cooperative.',
+    'buyers.eyebrow':'For buyers',
+    'buyers.title':'Evidence you can<br><em>stand behind.</em>',
+    'buyers.body':'For every lot: farm boundaries, satellite deforestation checks and farmer consent, ready for your own compliance tool. The declaration stays yours.',
+    'buyers.cta':'Talk to us ↗',
+    'product.1.name':'Deforestation evidence',
+    'product.1.desc':'Farm maps checked against the 2020 cut-off.',
+    'product.2.name':'Residue records',
+    'product.2.desc':'Input records for every farm, reviewed before shipping.',
+    'product.3.name':'Origin claims',
+    'product.3.desc':'Specific claims backed farm by farm. No self-made seal.',
+    'producers.eyebrow':'For farmers',
+    'producers.title':'Your data.<br><em>Your decision.</em>',
+    'producers.body':'Your farm\'s data has value. You see who wants to use it and why, and you vote on the rules through your cooperative.',
     'producers.cta':'Talk to us ↗',
-    'pp.1.title':'One visit. All data captured.',
-    'pp.1.body':'A single field visit, offline app, no repeat paperwork.',
-    'pp.2.title':'You own your data',
-    'pp.2.body':'Producers hold real decision rights through their own elected governance committee — not just a payment someone else set the size of.',
-    'pp.3.title':'Benefits back to you',
-    'pp.3.body':'Our objective is that the value of your data comes back to you as real benefits: services, training, access to markets and better terms. Your Assembly decides which ones.',
+    'pp.1.title':'One visit',
+    'pp.1.body':'One field visit, no repeat paperwork.',
+    'pp.2.title':'You decide',
+    'pp.2.body':'Your cooperative\'s elected committee oversees every use of the data.',
+    'pp.3.title':'Value back to you',
+    'pp.3.body':'Our goal: the value of your data comes back as services, training and market access.',
     'team.eyebrow':'The team',
-    'team.title':'Built by people who know<br><em>the field and the regulation.</em>',
+    'team.title':'People who know<br><em>the field and the rules.</em>',
     'team.body':'"The value of a farm\'s data should be decided by the people who grow it."',
     'contact.eyebrow':'Get in touch',
-    'contact.title':'Let\'s build<br><em>something dignified.</em>',
-    'contact.body':'Whether you\'re an importer, a cooperative, a researcher, or just curious about what we\'re building — we\'d love to hear from you.',
+    'contact.title':'Let\'s build<br><em>this together.</em>',
+    'contact.body':'Buyers, cooperatives, funders or researchers: write to us.',
     'contact.btn1':'Get in touch ↗','contact.btn2':'Learn more',
     'contact.meta':'Trieste, Italy · Roma, Italy · Tegucigalpa, Honduras',
-    'footer.tagline':'El valor de los datos, de vuelta a su origen',
+    'footer.tagline':'The value of data, back to its origin',
     'footer.legal':'© 2026 AgroDignity Initiative · All rights reserved'
   },
   es: {
+    'product.1.reg':'EUDR 2023/1115 · Art. 9 + Art. 10',
+    'product.2.reg':'Reg. (CE) 396/2005 · residuos',
+    'product.3.reg':'Directiva (UE) 2024/825 · declaraciones',
+    'team.1.role':'Cofundadora · CEO · Directora ejecutiva',
+    'team.2.role':'Cofundadora · COO · Directora de operaciones',
+    'tick.0':'Las reglas · <span class="accent">las ponen los productores</span>',
+    'tick.1':'Un expediente · <span class="accent">por lote</span>',
+    'tick.2':'Fincas revisadas · <span class="accent">por satélite</span>',
+    'tick.3':'Reglamento europeo de deforestación · <span class="accent">30 de diciembre de 2026</span>',
+    'tick.4':'Primero el café · <span class="accent">luego más cultivos</span>',
+    'nav.build':'Qué hacemos',
+    'build.eyebrow':'Qué hacemos',
+    'build.title':'De la finca<br><em>al comprador.</em>',
+    'build.body':'Cuatro herramientas, un solo registro, conectado a los sistemas que ya usas.',
+    'build.0.title':'Para productores',
+    'build.0.body':'Una app para llevar los registros de la finca en el teléfono, incluso sin señal.',
+    'build.1.title':'Para cooperativas',
+    'build.1.body':'Un solo lugar para socios, visitas a fincas y revisión de datos.',
+    'build.2.title':'Para compradores',
+    'build.2.body':'Un expediente de evidencia revisado por lote, en el formato que pide cada mercado.',
+    'build.3.title':'Las reglas las ponen los productores',
+    'build.3.body':'Votan quién puede usar sus datos y para qué.',
+    'bridge.eyebrow':'Un puente, no otra plataforma',
+    'bridge.title':'Conserve sus sistemas.<br><em>Nosotros los conectamos.</em>',
+    'bridge.body':'Una empresa de software le pide mover sus datos a su plataforma. AgroDignity conecta los sistemas que ya existen en origen y en Europa, y el consentimiento del productor viaja con cada registro.',
+    'bridge.0.title':'En origen',
+    'bridge.0.body':'Registro nacional del café, registros de la cooperativa, visitas de campo y la app del propio productor.',
+    'bridge.1.title':'En el medio',
+    'bridge.1.body':'Un registro hecho en la finca, revisado en campo, con el consentimiento adjunto y exportado en formatos abiertos.',
+    'bridge.2.title':'En Europa',
+    'bridge.2.body':'El sistema de información de la UE, el software de cumplimiento del importador, las auditorías de las certificadoras y los modelos de riesgo de los financiadores.',
+    'bridge.3.title':'Sin ataduras',
+    'bridge.3.body':'Una cooperativa puede exportar todos sus datos en formato legible por máquina y salir cuando quiera. Registrados en Italia y trabajando en Honduras, contratamos bajo ley europea y protegemos los datos bajo el RGPD.',
     'nav.services':'Servicios',
     'nav.docs':'Documentos',
     'svc.eyebrow':'Servicios',
@@ -1163,10 +1139,10 @@ const translations = {
     'docs.cta':'Solicitar una copia ↗',
     'nav.how':'Cómo funciona','nav.buyers':'Para compradores','nav.producers':'Para productores',
     'nav.team':'Equipo','nav.cta':'Contáctanos',
-    'hero.eyebrow':'Datos gobernados por los productores',
-    'hero.title':'La verdadera revolución agtech<br>no es la tecnología.<strong>Es quién es dueño <em>del dato.</em></strong>',
-    'hero.body':'Las organizaciones de productores fijan las reglas de sus propios datos. Cada lote sale con un expediente de evidencia revisado, para que los compradores confíen en lo que compran. Nuestro objetivo: beneficios reales de vuelta a los productores.',
-    'hero.btn1':'Para importadores de la UE ↗','hero.btn2':'Para productores ↗',
+    'hero.eyebrow':'Datos del campo, gobernados por quien los produce',
+    'hero.title':'Cada finca da dos cosechas.<strong>El cultivo y <em>el dato.</em></strong>',
+    'hero.body':'Convertimos los registros de la finca en evidencia en la que pueden confiar compradores de cualquier mercado, y los productores deciden cómo se usan sus datos. Empezamos con café en Honduras, pensado para cualquier cultivo.',
+    'hero.btn1':'Para compradores ↗','hero.btn2':'Para productores ↗',
     'how.eyebrow':'Cómo funciona',
     'how.title':'Cuatro pasos.<br><em>Primero la gobernanza.</em>',
     'how.body':'Antes de que se mueva un solo dato, los productores votan las reglas. Después viene la captura GPS, la revisión satelital y un expediente de evidencia por lote que cubre lo que pide el mercado de destino.',
@@ -1182,38 +1158,71 @@ const translations = {
     'workshop.title':'Agosto de 2026.<br><em>Gobernanza, no teoría.</em>',
     'workshop.body':'Realizamos un taller de gobernanza de datos con una cooperativa cafetalera en Copán, Honduras — productores encuestados antes y después, en la sala, en papel. Nadie guionizó lo que pasó después: al final del día, los participantes habían elegido su propio Comité de Gobernanza de Datos para supervisar cómo se recopila, accede y usa la información de las fincas. Es uno de varios talleres que realizamos con cooperativas socias en la región.',
     'workshop.stat.label':'Productores que reconocieron que su finca produce información, no solo café — antes y después del taller',
-    'buyers.eyebrow':'Para importadores europeos',
-    'buyers.title':'Su herramienta de DDS presenta la declaración.<br><em>Nosotros nos aseguramos de que sea cierta.</em>',
-    'buyers.body':'Un expediente de evidencia revisado por lote, de fincas que pasaron todas las revisiones antes de que la cooperativa mezclara el lote. Precio por kg, nunca por usuario. Usted sigue siendo el operador; nosotros le damos la evidencia para respaldar su declaración.',
-    'buyers.cta':'Habla con nuestro equipo ↗',
-    'product.1.name':'Paquete de evidencia EUDR',
-    'product.1.desc':'Límites de parcela, revisión satelital contra la fecha de corte de 2020, evidencia de legalidad y un borrador de evaluación de riesgo — datos listos para la DDS en el formato de la UE.',
-    'product.2.name':'Evidencia de residuos y calidad',
-    'product.2.desc':'Registros de agroquímicos de cada finca, para revisar el riesgo de residuos antes de que el lote se embarque.',
-    'product.3.name':'Declaraciones de origen para tostadores',
-    'product.3.desc':'Declaraciones específicas respaldadas finca por finca — las que permite la directiva europea sobre declaraciones (2024/825). Sin sello propio.',
+    'buyers.eyebrow':'Para compradores',
+    'buyers.title':'Evidencia que<br><em>puedes respaldar.</em>',
+    'buyers.body':'Para cada lote: límites de las fincas, revisión satelital de deforestación y consentimiento del productor, listos para tu propia herramienta de cumplimiento. La declaración sigue siendo tuya.',
+    'buyers.cta':'Habla con nosotros ↗',
+    'product.1.name':'Evidencia de deforestación',
+    'product.1.desc':'Mapas de fincas revisados contra la fecha de corte de 2020.',
+    'product.2.name':'Registros de residuos',
+    'product.2.desc':'Registros de insumos de cada finca, revisados antes del embarque.',
+    'product.3.name':'Declaraciones de origen',
+    'product.3.desc':'Afirmaciones concretas respaldadas finca por finca. Sin sello propio.',
     'producers.eyebrow':'Para productores',
-    'producers.title':'Tus datos.<br><em>Tu valor.</em>',
-    'producers.body':'La segunda cosecha de su finca son sus datos — que normalmente se recogen, se venden y nunca vuelven. AgroDignity cambia eso: usted ve quién usó sus datos y cuánto le pagaron, y vota las reglas a través de su cooperativa.',
+    'producers.title':'Tus datos.<br><em>Tu decisión.</em>',
+    'producers.body':'Los datos de tu finca tienen valor. Ves quién quiere usarlos y para qué, y votas las reglas a través de tu cooperativa.',
     'producers.cta':'Habla con nosotros ↗',
-    'pp.1.title':'Una visita. Todos los datos capturados.',
-    'pp.1.body':'Una sola visita de campo, app offline, sin papeleo repetido.',
-    'pp.2.title':'Tú eres dueño de tus datos',
-    'pp.2.body':'Los productores mantienen derechos de decisión reales a través de su propio comité de gobernanza elegido — no solo un pago cuyo monto decidió alguien más.',
-    'pp.3.title':'Beneficios para usted',
-    'pp.3.body':'Nuestro objetivo es que el valor de sus datos vuelva a usted en beneficios reales: servicios, capacitación, acceso a mercados y mejores condiciones. Su Asamblea decide cuáles.',
+    'pp.1.title':'Una sola visita',
+    'pp.1.body':'Una visita de campo, sin papeleo repetido.',
+    'pp.2.title':'Tú decides',
+    'pp.2.body':'El comité elegido por tu cooperativa vigila cada uso de los datos.',
+    'pp.3.title':'Valor de vuelta para ti',
+    'pp.3.body':'Nuestra meta: que el valor de tus datos vuelva en servicios, formación y acceso a mercados.',
     'team.eyebrow':'El equipo',
-    'team.title':'Construido por personas que conocen<br><em>el campo y la regulación.</em>',
+    'team.title':'Gente que conoce<br><em>el campo y las reglas.</em>',
     'team.body':'"El valor de los datos de una finca lo deben decidir quienes la cultivan."',
     'contact.eyebrow':'Contáctanos',
-    'contact.title':'Construyamos<br><em>algo digno.</em>',
-    'contact.body':'Ya seas importador, cooperativa, investigador, o simplemente sientas curiosidad por lo que construimos — nos encantaría saber de ti.',
+    'contact.title':'Construyámoslo<br><em>juntos.</em>',
+    'contact.body':'Compradores, cooperativas, financiadores o investigadores: escríbenos.',
     'contact.btn1':'Contáctanos ↗','contact.btn2':'Saber más',
     'contact.meta':'Trieste, Italia · Roma, Italia · Tegucigalpa, Honduras',
     'footer.tagline':'El valor de los datos, de vuelta a su origen',
     'footer.legal':'© 2026 AgroDignity Initiative · Todos los derechos reservados'
   },
   fr: {
+    'product.1.reg':'RDUE 2023/1115 · Art. 9 + Art. 10',
+    'product.2.reg':'Règl. (CE) 396/2005 · résidus',
+    'product.3.reg':'Directive (UE) 2024/825 · allégations',
+    'team.1.role':'Cofondatrice · CEO · Directrice générale',
+    'team.2.role':'Cofondatrice · COO · Directrice des opérations',
+    'tick.0':'Les producteurs · <span class="accent">fixent les règles</span>',
+    'tick.1':'Un dossier de preuves · <span class="accent">par lot</span>',
+    'tick.2':'Fermes contrôlées · <span class="accent">par satellite</span>',
+    'tick.3':'Règlement européen sur la déforestation · <span class="accent">30 décembre 2026</span>',
+    'tick.4':'D\'abord le café · <span class="accent">puis d\'autres cultures</span>',
+    'nav.build':'Ce que nous faisons',
+    'build.eyebrow':'Ce que nous faisons',
+    'build.title':'De la ferme<br><em>à l\'acheteur.</em>',
+    'build.body':'Quatre outils, un seul registre, relié aux systèmes que vous utilisez déjà.',
+    'build.0.title':'Pour les producteurs',
+    'build.0.body':'Une application pour tenir les registres de la ferme sur le téléphone, même hors ligne.',
+    'build.1.title':'Pour les coopératives',
+    'build.1.body':'Un seul endroit pour les membres, les visites et le contrôle des données.',
+    'build.2.title':'Pour les acheteurs',
+    'build.2.body':'Un dossier de preuves contrôlé par lot, au format demandé par chaque marché.',
+    'build.3.title':'Les producteurs fixent les règles',
+    'build.3.body':'Ils votent sur qui peut utiliser leurs données, et pour quoi.',
+    'bridge.eyebrow':'Un pont, pas une plateforme de plus',
+    'bridge.title':'Gardez vos systèmes.<br><em>Nous les relions.</em>',
+    'bridge.body':'Un éditeur de logiciels vous demande de déplacer vos données dans sa plateforme. AgroDignity relie les systèmes qui existent déjà à l\'origine et en Europe, et le consentement du producteur accompagne chaque donnée.',
+    'bridge.0.title':'À l\'origine',
+    'bridge.0.body':'Registre national du café, registres de la coopérative, visites de terrain et l\'application du producteur.',
+    'bridge.1.title':'Au milieu',
+    'bridge.1.body':'Un registre créé à la ferme, contrôlé sur le terrain, avec le consentement joint, exporté dans des formats ouverts.',
+    'bridge.2.title':'En Europe',
+    'bridge.2.body':'Le système d\'information de l\'UE, le logiciel de conformité de l\'importateur, les audits des certificateurs et les modèles de risque des prêteurs.',
+    'bridge.3.title':'Aucune dépendance',
+    'bridge.3.body':'Une coopérative peut exporter toutes ses données dans un format lisible par machine et partir à tout moment. Enregistrés en Italie et présents au Honduras, nous contractons en droit européen et protégeons les données selon le RGPD.',
     'nav.services':'Services',
     'nav.docs':'Documents',
     'svc.eyebrow':'Services',
@@ -1240,10 +1249,10 @@ const translations = {
     'docs.cta':'Demander une copie ↗',
     'nav.how':'Comment ça marche','nav.buyers':'Pour les acheteurs','nav.producers':'Pour les producteurs',
     'nav.team':'Équipe','nav.cta':'Nous contacter',
-    'hero.eyebrow':'Des données gouvernées par les producteurs',
-    'hero.title':'La vraie révolution agtech<br>n\'est pas la technologie.<strong>C\'est qui possède <em>les données.</em></strong>',
-    'hero.body':'Les organisations de producteurs fixent les règles de leurs propres données. Chaque lot part avec un dossier de preuves contrôlé : les acheteurs savent ce qu\'ils achètent. Notre objectif : des bénéfices réels pour les producteurs.',
-    'hero.btn1':'Pour les importateurs UE ↗','hero.btn2':'Pour les producteurs ↗',
+    'hero.eyebrow':'Les données agricoles, gouvernées par ceux qui les produisent',
+    'hero.title':'Chaque ferme donne deux récoltes.<strong>La culture, et <em>les données.</em></strong>',
+    'hero.body':'Nous transformons les registres de la ferme en preuves fiables pour les acheteurs de tous les marchés, et les producteurs décident de l\'usage de leurs données. Nous commençons par le café au Honduras, avec une méthode pensée pour toutes les cultures.',
+    'hero.btn1':'Pour les acheteurs ↗','hero.btn2':'Pour les producteurs ↗',
     'how.eyebrow':'Comment ça marche',
     'how.title':'Quatre étapes.<br><em>La gouvernance d\'abord.</em>',
     'how.body':'Avant que la moindre donnée circule, les producteurs votent les règles. Ensuite viennent la capture GPS, les contrôles satellitaires et un dossier de preuves par lot qui couvre ce que demande le marché de destination.',
@@ -1259,38 +1268,71 @@ const translations = {
     'workshop.title':'Août 2026.<br><em>La gouvernance, pas la théorie.</em>',
     'workshop.body':'Nous avons organisé un atelier de gouvernance des données avec une coopérative caféicole à Copán, au Honduras — producteurs sondés avant et après, dans la salle, sur papier. Personne n\'avait prévu la suite : à la fin de la journée, les participants avaient élu leur propre Comité de gouvernance numérique pour superviser la collecte, l\'accès et l\'usage des données agricoles. C\'est l\'un des plusieurs ateliers que nous menons avec des coopératives partenaires dans la région.',
     'workshop.stat.label':'Producteurs ayant reconnu que leur exploitation produit de l\'information, pas seulement du café — avant et après l\'atelier',
-    'buyers.eyebrow':'Pour les importateurs européens',
-    'buyers.title':'Votre outil DDS dépose la déclaration.<br><em>Nous veillons à ce qu\'elle soit vraie.</em>',
-    'buyers.body':'Un dossier de preuves contrôlé par lot, issu d\'exploitations qui ont passé tous les contrôles avant que la coopérative ne mélange le lot. Prix au kg, jamais par utilisateur. Vous restez l\'opérateur ; nous vous donnons les preuves pour soutenir votre déclaration.',
-    'buyers.cta':'Parler à notre équipe ↗',
-    'product.1.name':'Dossier de preuves EUDR',
-    'product.1.desc':'Limites des parcelles, contrôles satellitaires par rapport à la date butoir de 2020, preuves de légalité et un projet d\'évaluation des risques — des données prêtes pour la DDS au format de l\'UE.',
-    'product.2.name':'Preuves sur les résidus et la qualité',
-    'product.2.desc':'Registres des produits agrochimiques de chaque exploitation, pour examiner le risque de résidus avant l\'expédition du lot.',
-    'product.3.name':'Allégations d\'origine pour torréfacteurs',
-    'product.3.desc':'Des allégations précises, étayées exploitation par exploitation — celles que permet la directive européenne sur les allégations (2024/825). Aucun label maison.',
+    'buyers.eyebrow':'Pour les acheteurs',
+    'buyers.title':'Des preuves<br><em>sur lesquelles s\'appuyer.</em>',
+    'buyers.body':'Pour chaque lot : limites des parcelles, contrôle satellite de la déforestation et consentement du producteur, prêts pour votre propre outil de conformité. La déclaration reste la vôtre.',
+    'buyers.cta':'Parlons-en ↗',
+    'product.1.name':'Preuves sur la déforestation',
+    'product.1.desc':'Cartes des parcelles contrôlées par rapport à la date butoir de 2020.',
+    'product.2.name':'Registres de résidus',
+    'product.2.desc':'Les intrants de chaque ferme, revus avant l\'expédition.',
+    'product.3.name':'Allégations d\'origine',
+    'product.3.desc':'Des allégations précises, étayées ferme par ferme. Pas de label maison.',
     'producers.eyebrow':'Pour les producteurs',
-    'producers.title':'Vos données.<br><em>Votre valeur.</em>',
-    'producers.body':'La deuxième récolte de votre exploitation, ce sont ses données — généralement collectées, vendues et jamais rendues. AgroDignity change cela : vous voyez qui a utilisé vos données et combien vous avez été payé, et vous votez les règles par l\'intermédiaire de votre coopérative.',
-    'producers.cta':'Nous contacter ↗',
-    'pp.1.title':'Une visite. Toutes les données capturées.',
-    'pp.1.body':'Une seule visite de terrain, une app hors ligne, sans paperasse répétée.',
-    'pp.2.title':'Vous êtes propriétaire de vos données',
-    'pp.2.body':'Les producteurs détiennent de vrais droits de décision via leur propre comité de gouvernance élu — pas seulement un paiement dont quelqu\'un d\'autre a fixé le montant.',
-    'pp.3.title':'Des bénéfices pour vous',
-    'pp.3.body':'Notre objectif : que la valeur de vos données vous revienne en bénéfices réels — services, formation, accès aux marchés et meilleures conditions. Votre Assemblée décide lesquels.',
+    'producers.title':'Vos données.<br><em>Votre décision.</em>',
+    'producers.body':'Les données de votre ferme ont de la valeur. Vous voyez qui veut les utiliser et pourquoi, et vous votez les règles au sein de votre coopérative.',
+    'producers.cta':'Parlons-en ↗',
+    'pp.1.title':'Une seule visite',
+    'pp.1.body':'Une visite de terrain, sans paperasse répétée.',
+    'pp.2.title':'Vous décidez',
+    'pp.2.body':'Le comité élu par votre coopérative surveille chaque usage des données.',
+    'pp.3.title':'La valeur vous revient',
+    'pp.3.body':'Notre objectif : que la valeur de vos données vous revienne en services, formation et accès aux marchés.',
     'team.eyebrow':'L\'équipe',
-    'team.title':'Construite par des personnes qui connaissent<br><em>le terrain et la réglementation.</em>',
+    'team.title':'Des gens qui connaissent<br><em>le terrain et les règles.</em>',
     'team.body':'« La valeur des données d\'une exploitation doit être décidée par ceux qui la cultivent. »',
     'contact.eyebrow':'Nous contacter',
-    'contact.title':'Construisons<br><em>quelque chose de digne.</em>',
-    'contact.body':'Que vous soyez importateur, coopérative, chercheur, ou simplement curieux de ce que nous construisons — nous serions ravis d\'échanger.',
+    'contact.title':'Construisons-le<br><em>ensemble.</em>',
+    'contact.body':'Acheteurs, coopératives, bailleurs ou chercheurs : écrivez-nous.',
     'contact.btn1':'Nous contacter ↗','contact.btn2':'En savoir plus',
     'contact.meta':'Trieste, Italie · Rome, Italie · Tegucigalpa, Honduras',
     'footer.tagline':'La valeur des données, retournée à son origine',
     'footer.legal':'© 2026 AgroDignity Initiative · Tous droits réservés'
   },
   it: {
+    'product.1.reg':'EUDR 2023/1115 · Art. 9 + Art. 10',
+    'product.2.reg':'Reg. (CE) 396/2005 · residui',
+    'product.3.reg':'Direttiva (UE) 2024/825 · indicazioni',
+    'team.1.role':'Cofondatrice · CEO · Amministratrice delegata',
+    'team.2.role':'Cofondatrice · COO · Direttrice operativa',
+    'tick.0':'Le regole · <span class="accent">le fissano i produttori</span>',
+    'tick.1':'Un fascicolo di prove · <span class="accent">per lotto</span>',
+    'tick.2':'Aziende controllate · <span class="accent">via satellite</span>',
+    'tick.3':'Regolamento UE sulla deforestazione · <span class="accent">30 dicembre 2026</span>',
+    'tick.4':'Prima il caffè · <span class="accent">poi altre colture</span>',
+    'nav.build':'Cosa facciamo',
+    'build.eyebrow':'Cosa facciamo',
+    'build.title':'Dal campo<br><em>all\'acquirente.</em>',
+    'build.body':'Quattro strumenti, un solo registro, collegato ai sistemi che usate già.',
+    'build.0.title':'Per i produttori',
+    'build.0.body':'Un\'app per tenere i registri dell\'azienda sul telefono, anche senza rete.',
+    'build.1.title':'Per le cooperative',
+    'build.1.body':'Un solo posto per soci, visite in campo e controllo dei dati.',
+    'build.2.title':'Per gli acquirenti',
+    'build.2.body':'Un fascicolo di prove controllato per lotto, nel formato richiesto da ogni mercato.',
+    'build.3.title':'Le regole le fissano i produttori',
+    'build.3.body':'Votano chi può usare i loro dati, e per cosa.',
+    'bridge.eyebrow':'Un ponte, non un\'altra piattaforma',
+    'bridge.title':'Tenete i vostri sistemi.<br><em>Noi li colleghiamo.</em>',
+    'bridge.body':'Una software house vi chiede di spostare i dati nella sua piattaforma. AgroDignity collega i sistemi che esistono già all\'origine e in Europa, e il consenso del produttore viaggia con ogni dato.',
+    'bridge.0.title':'All\'origine',
+    'bridge.0.body':'Registro nazionale del caffè, archivi della cooperativa, visite in campo e l\'app del produttore.',
+    'bridge.1.title':'Nel mezzo',
+    'bridge.1.body':'Un registro creato in azienda, controllato sul campo, con il consenso allegato ed esportato in formati aperti.',
+    'bridge.2.title':'In Europa',
+    'bridge.2.body':'Il sistema informativo dell\'UE, il software di conformità dell\'importatore, gli audit degli enti di certificazione e i modelli di rischio dei finanziatori.',
+    'bridge.3.title':'Nessun vincolo',
+    'bridge.3.body':'Una cooperativa può esportare tutti i suoi dati in formato leggibile da macchina e andarsene quando vuole. Registrati in Italia e attivi in Honduras, firmiamo contratti secondo il diritto europeo e trattiamo i dati secondo il GDPR.',
     'nav.services':'Servizi',
     'nav.docs':'Documenti',
     'svc.eyebrow':'Servizi',
@@ -1317,10 +1359,10 @@ const translations = {
     'docs.cta':'Richiedi una copia ↗',
     'nav.how':'Come funziona','nav.buyers':'Per gli acquirenti','nav.producers':'Per i produttori',
     'nav.team':'Team','nav.cta':'Contattaci',
-    'hero.eyebrow':'Dati governati dai produttori',
-    'hero.title':'La vera rivoluzione agtech<br>non è la tecnologia.<strong>È chi possiede <em>i dati.</em></strong>',
-    'hero.body':'Le organizzazioni di produttori stabiliscono le regole sui propri dati. Ogni lotto parte con un fascicolo di prove controllato: gli acquirenti sanno cosa comprano. Il nostro obiettivo: benefici reali per i produttori.',
-    'hero.btn1':'Per gli importatori UE ↗','hero.btn2':'Per i produttori ↗',
+    'hero.eyebrow':'Dati agricoli, governati da chi li produce',
+    'hero.title':'Ogni campo dà due raccolti.<strong>Il prodotto e <em>i dati.</em></strong>',
+    'hero.body':'Trasformiamo i registri dell\'azienda agricola in prove di cui possono fidarsi gli acquirenti di ogni mercato, e sono i produttori a decidere come si usano i loro dati. Partiamo dal caffè in Honduras, con un metodo pensato per ogni coltura.',
+    'hero.btn1':'Per gli acquirenti ↗','hero.btn2':'Per i produttori ↗',
     'how.eyebrow':'Come funziona',
     'how.title':'Quattro passi.<br><em>Prima la governance.</em>',
     'how.body':'Prima che un solo dato si muova, i produttori votano le regole. Poi arrivano il rilievo GPS, i controlli satellitari e un fascicolo di prove per lotto che copre ciò che chiede il mercato di destinazione.',
@@ -1336,32 +1378,32 @@ const translations = {
     'workshop.title':'Agosto 2026.<br><em>Governance, non teoria.</em>',
     'workshop.body':'Abbiamo condotto un workshop di governance dei dati con una cooperativa del caffè a Copán, Honduras — produttori intervistati prima e dopo, in sala, su carta. Nessuno aveva previsto ciò che è successo dopo: entro la fine della giornata, i partecipanti avevano eletto il proprio Comitato di Governance Digitale per supervisionare come i dati agricoli vengono raccolti, consultati e utilizzati. È uno dei diversi workshop che conduciamo con cooperative partner nella regione.',
     'workshop.stat.label':'Produttori che hanno riconosciuto che la loro azienda produce informazione, non solo caffè — prima e dopo il workshop',
-    'buyers.eyebrow':'Per gli importatori europei',
-    'buyers.title':'Il vostro strumento DDS presenta la dichiarazione.<br><em>Noi ci assicuriamo che sia vera.</em>',
-    'buyers.body':'Un fascicolo di prove controllato per lotto, da aziende che hanno superato tutti i controlli prima che la cooperativa mescolasse il lotto. Prezzo al kg, mai per utente. Voi restate l\'operatore; noi vi diamo le prove per sostenere la vostra dichiarazione.',
-    'buyers.cta':'Parla con il nostro team ↗',
-    'product.1.name':'Fascicolo di prove EUDR',
-    'product.1.desc':'Confini degli appezzamenti, controlli satellitari rispetto alla data limite del 2020, prove di legalità e una bozza di valutazione del rischio — dati pronti per la DDS nel formato UE.',
-    'product.2.name':'Prove su residui e qualità',
-    'product.2.desc':'Registri dei prodotti agrochimici di ogni azienda, per esaminare il rischio di residui prima della spedizione del lotto.',
-    'product.3.name':'Dichiarazioni d\'origine per torrefattori',
-    'product.3.desc':'Dichiarazioni precise, sostenute azienda per azienda — quelle consentite dalla direttiva UE sulle dichiarazioni (2024/825). Nessun marchio proprio.',
+    'buyers.eyebrow':'Per gli acquirenti',
+    'buyers.title':'Prove su cui<br><em>potete contare.</em>',
+    'buyers.body':'Per ogni lotto: confini delle parcelle, controllo satellitare della deforestazione e consenso del produttore, pronti per il vostro strumento di conformità. La dichiarazione resta vostra.',
+    'buyers.cta':'Parliamone ↗',
+    'product.1.name':'Prove sulla deforestazione',
+    'product.1.desc':'Mappe delle parcelle controllate rispetto alla data limite del 2020.',
+    'product.2.name':'Registri dei residui',
+    'product.2.desc':'Gli input di ogni azienda, rivisti prima della spedizione.',
+    'product.3.name':'Indicazioni di origine',
+    'product.3.desc':'Indicazioni precise, documentate azienda per azienda. Nessun marchio proprio.',
     'producers.eyebrow':'Per i produttori',
-    'producers.title':'I tuoi dati.<br><em>Il tuo valore.</em>',
-    'producers.body':'Il secondo raccolto della vostra azienda sono i suoi dati — di solito raccolti, venduti e mai restituiti. AgroDignity cambia le cose: vedete chi ha usato i vostri dati e quanto siete stati pagati, e votate le regole tramite la vostra cooperativa.',
-    'producers.cta':'Contattaci ↗',
-    'pp.1.title':'Una visita. Tutti i dati raccolti.',
-    'pp.1.body':'Una sola visita sul campo, app offline, niente burocrazia ripetuta.',
-    'pp.2.title':'Sei proprietario dei tuoi dati',
-    'pp.2.body':'I produttori mantengono veri diritti decisionali tramite il proprio comitato di governance eletto — non solo un pagamento il cui importo ha deciso qualcun altro.',
-    'pp.3.title':'Benefici per voi',
-    'pp.3.body':'Il nostro obiettivo è che il valore dei vostri dati torni a voi in benefici reali: servizi, formazione, accesso ai mercati e condizioni migliori. La vostra Assemblea decide quali.',
+    'producers.title':'I tuoi dati.<br><em>La tua decisione.</em>',
+    'producers.body':'I dati della tua azienda hanno valore. Vedi chi vuole usarli e perché, e voti le regole nella tua cooperativa.',
+    'producers.cta':'Parliamone ↗',
+    'pp.1.title':'Una sola visita',
+    'pp.1.body':'Una visita in campo, senza pratiche ripetute.',
+    'pp.2.title':'Decidi tu',
+    'pp.2.body':'Il comitato eletto dalla tua cooperativa vigila su ogni uso dei dati.',
+    'pp.3.title':'Il valore torna a te',
+    'pp.3.body':'Il nostro obiettivo: che il valore dei tuoi dati torni in servizi, formazione e accesso ai mercati.',
     'team.eyebrow':'Il team',
-    'team.title':'Costruito da persone che conoscono<br><em>il campo e la normativa.</em>',
+    'team.title':'Persone che conoscono<br><em>il campo e le regole.</em>',
     'team.body':'«Il valore dei dati di un\'azienda agricola dovrebbe essere deciso da chi la coltiva.»',
     'contact.eyebrow':'Contattaci',
-    'contact.title':'Costruiamo<br><em>qualcosa di dignitoso.</em>',
-    'contact.body':'Che tu sia un importatore, una cooperativa, un ricercatore, o semplicemente curioso di ciò che stiamo costruendo — ci farebbe piacere sentirti.',
+    'contact.title':'Costruiamolo<br><em>insieme.</em>',
+    'contact.body':'Acquirenti, cooperative, finanziatori o ricercatori: scriveteci.',
     'contact.btn1':'Contattaci ↗','contact.btn2':'Scopri di più',
     'contact.meta':'Trieste, Italia · Roma, Italia · Tegucigalpa, Honduras',
     'footer.tagline':'Il valore dei dati, restituito alla sua origine',
